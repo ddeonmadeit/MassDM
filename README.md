@@ -33,6 +33,8 @@ The email finder only reads emails creators publish on their own site/descriptio
 
 ## Setup
 
+### Local
+
 ```bash
 npm install                 # installs both workspaces
 cp .env.example server/.env # then fill in your keys (optional to start)
@@ -41,6 +43,36 @@ npm run dev                 # server on :4000, client on :5173
 
 Open **http://127.0.0.1:5173**. The app runs without any keys; discovery and email
 sending turn on once their keys are present (see the in-app **Settings** page).
+
+### Railway (cloud deployment)
+
+1. **Push this repo to GitHub** (already done if you're reading this there).
+2. **Create a new Railway project** → "Deploy from GitHub repo" → select this repo.
+   Railway auto-detects `railway.toml` and will run `npm ci && npm run build` then
+   `npm run start`.
+3. **Add a Volume** in the Railway service settings:
+   - Mount path: `/data`
+   - This is where SQLite stores your data between deploys. Without it, your database
+     resets on every deploy.
+4. **Add environment variables** in the Railway service → Variables tab:
+
+   | Variable | Value |
+   |---|---|
+   | `HOST` | `0.0.0.0` |
+   | `DATABASE_PATH` | `/data/outreach.sqlite` |
+   | `PUBLIC_BASE_URL` | `https://<your-app>.up.railway.app` (from Railway's "Domains" tab) |
+   | `YOUTUBE_API_KEY` | your Google API key |
+   | `RESEND_API_KEY` | your Resend API key |
+   | `FROM_EMAIL` | verified sender on your Resend domain |
+   | `FROM_NAME` | display name for outbound emails |
+   | `REPLY_TO_EMAIL` | where replies land |
+   | `SENDER_POSTAL_ADDRESS` | required by CAN-SPAM |
+
+   > `PORT` is set automatically by Railway — do not override it.
+
+5. **Trigger a deploy** (Railway deploys automatically on push, or hit "Deploy" manually).
+6. Open your Railway-assigned URL. The app loads; the Settings page confirms which
+   integrations are active.
 
 ### Keys (one-time, in `server/.env`)
 

@@ -8,7 +8,7 @@ const port = Number(process.env.PORT ?? 4000);
 
 export const config = {
   port,
-  host: process.env.HOST ?? '127.0.0.1',
+  host: process.env.HOST ?? '0.0.0.0',
   databasePath: process.env.DATABASE_PATH ?? './data/outreach.sqlite',
   publicBaseUrl: process.env.PUBLIC_BASE_URL ?? `http://127.0.0.1:${port}`,
 
