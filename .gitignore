@@ -1,0 +1,24 @@
+node_modules/
+dist/
+build/
+*.log
+npm-debug.log*
+
+# Local environment & secrets
+.env
+.env.local
+server/.env
+
+# SQLite database & backups
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+data/
+server/data/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

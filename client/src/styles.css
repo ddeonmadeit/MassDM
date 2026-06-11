@@ -1,0 +1,129 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --border: #e3e6ea;
+  --text: #1b1f24;
+  --muted: #6b7280;
+  --accent: #2f6df6;
+  --accent-soft: #eaf1ff;
+  --green: #1a7f4b;
+  --green-soft: #e6f6ee;
+  --amber: #9a6700;
+  --amber-soft: #fff4d6;
+  --red: #b42318;
+  --red-soft: #fdeceb;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 230px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 1.25rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.25rem; }
+.brand small { display: block; color: var(--muted); font-weight: 400; font-size: 0.72rem; }
+.nav { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.15rem; }
+.nav a {
+  color: var(--text);
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+.nav a:hover { background: var(--bg); text-decoration: none; }
+.nav a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+.main { flex: 1; padding: 1.75rem 2rem; max-width: 1100px; }
+.page-title { font-size: 1.4rem; margin: 0 0 0.25rem; }
+.page-sub { color: var(--muted); margin: 0 0 1.5rem; font-size: 0.9rem; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.card h3 { margin: 0 0 0.75rem; font-size: 1rem; }
+
+.row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+.grow { flex: 1; }
+
+input, textarea, select {
+  font: inherit;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+textarea { min-height: 140px; resize: vertical; font-family: inherit; }
+label { font-size: 0.82rem; color: var(--muted); display: block; margin-bottom: 0.25rem; }
+.field { margin-bottom: 0.9rem; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+}
+button:hover { background: var(--bg); }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.primary:hover { filter: brightness(1.05); }
+button.danger { color: var(--red); border-color: var(--red-soft); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.sm { padding: 0.3rem 0.6rem; font-size: 0.82rem; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+
+.badge {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.badge.gray { background: var(--bg); color: var(--muted); }
+.badge.blue { background: var(--accent-soft); color: var(--accent); }
+.badge.green { background: var(--green-soft); color: var(--green); }
+.badge.amber { background: var(--amber-soft); color: var(--amber); }
+.badge.red { background: var(--red-soft); color: var(--red); }
+
+.banner {
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-size: 0.88rem;
+  margin-bottom: 1.25rem;
+}
+.banner.amber { background: var(--amber-soft); color: var(--amber); }
+.banner.blue { background: var(--accent-soft); color: var(--accent); }
+.banner.red { background: var(--red-soft); color: var(--red); }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
+.pre { white-space: pre-wrap; background: var(--bg); padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; }
+.right { text-align: right; }
+.stack > * + * { margin-top: 0.75rem; }
+.grid-caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+.tag { display: inline-block; background: var(--bg); border-radius: 6px; padding: 0.1rem 0.4rem; font-size: 0.74rem; margin: 0 0.2rem 0.2rem 0; }
+.checkbox { width: auto; }
